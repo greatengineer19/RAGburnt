@@ -82,6 +82,6 @@ group :test do
   gem "selenium-webdriver"
 
   gem 'factory_bot_rails', '~> 6.4.0'
-  gem 'faker', '~> 3.2'
+  gem 'faker', '~> 3.8'
   gem 'rspec-rails', '~> 6.1.0'
 end

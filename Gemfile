@@ -83,5 +83,5 @@ group :test do
 
   gem 'factory_bot_rails', '~> 6.4.0'
   gem 'faker', '~> 3.2'
-  gem 'rspec-rails', '~> 6.1.0'
+  gem 'rspec-rails', '~> 8.0.4'
 end

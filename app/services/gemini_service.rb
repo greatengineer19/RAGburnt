@@ -49,10 +49,13 @@ class GeminiService
   def build_context(hits, max_chars:)
     buf = +""
     hits.each_with_index do |hit, i|
-      snippet = hit.dig("_formatted,", "content") || hit["content"] || hit["snippet"] || ""
-      block = "[doc:#{i+1}] #{snippet}"
+      # Use "text" — the field name stored when indexing documents.
+      # Strip "embedding" (768 floats) — it's only for vector search, not for the LLM.
+      snippet = hit["text"] || hit["content"] || hit["snippet"] || ""
+      block = "[doc:#{i + 1}] #{snippet}\n"
 
       break if buf.size + block.size > max_chars
+
       buf << block
     end
     buf

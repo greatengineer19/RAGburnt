@@ -10,15 +10,14 @@ svc = GeminiService.new
 embeddings = docs.map { |d| d.merge(embedding: svc.embed(d[:text]) )}
 
 class MeilisearchRetrieval
-  attr_reader :docs, :question, :limit
+  attr_reader :docs, :limit
 
-  def initialize(docs:, limit: 1000, question: nil)
+  def initialize(docs:, limit: 1000)
     @docs = docs
     @limit = limit
-    @question = question.presence || "How many days do we need to travel in New Zealand?"
   end
 
-  def call
+  def retrieve(question: "How many days do we need to travel in New Zealand?")
     client = Meilisearch::Client.new("http://127.0.0.1:7700", ENV["MEILISEARCH_MASTER_KEY"])
     index = client.send(:index_object, 'documents', 'id')
     index.add_documents(docs)
@@ -29,4 +28,8 @@ end
 
 question = "How many days do we need to travel in New Zealand?"
 hits = MeilisearchRetrieval.new(docs: embeddings, question: question).call
-ans_of_gemini = svc.answer(query: question, hits: hits)
+
+# Strip embeddings before passing to LLM — vectors are for search only, not context
+clean_hits = hits.map { |h| h.except("embedding") }
+ans_of_gemini = svc.answer(query: question, hits: clean_hits)
+puts ans_of_gemini

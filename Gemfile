@@ -28,7 +28,7 @@ gem 'request_store'
 gem 'timecop'
 gem 'redis'
 gem 'connection_pool'
-gem "sidekiq", "~> 8.0"
+gem "sidekiq", "~> 8.1"
 gem "sidekiq-cron", "~> 2.3"
 gem "ruby_llm"
 gem "pgvector"

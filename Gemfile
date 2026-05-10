@@ -29,7 +29,7 @@ gem 'timecop'
 gem 'redis'
 gem 'connection_pool'
 gem "sidekiq", "~> 8.0"
-gem "sidekiq-cron", "~> 2.3"
+gem "sidekiq-cron", "~> 2.4"
 gem "ruby_llm"
 gem "pgvector"
 gem "meilisearch"
